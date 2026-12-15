@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Layers,
   UserCheck,
+  UtensilsCrossed,
 } from 'lucide-react';
 import { Container } from '../common/Container';
 import { SectionHeading } from '../common/SectionHeading';
@@ -21,12 +22,11 @@ const SERVICE_ICONS: Record<ServiceId, React.ComponentType<{ className?: string 
   'hr-outsourcing': Building2,
   'hr-consultancy': Briefcase,
   'other-hr-services': Layers,
+  'food-and-beverage-supplies': UtensilsCrossed,
 };
 
 export const ServicesSection: React.FC = () => {
   const { t } = useLanguage();
-  const topRow = t.services.slice(0, 3);
-  const bottomRow = t.services.slice(3, 5);
 
   const renderCard = (service: (typeof t.services)[number], idx: number) => {
     const Icon = SERVICE_ICONS[service.id];
@@ -97,13 +97,9 @@ export const ServicesSection: React.FC = () => {
           />
         </Reveal>
 
-        {/* Balanced 3 + 2 desktop grid for the 5 services */}
+        {/* Symmetrical 3 x 2 desktop grid for all 6 services */}
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {topRow.map((service, idx) => renderCard(service, idx))}
-        </div>
-
-        <div className="mx-auto mt-6 grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
-          {bottomRow.map((service, idx) => renderCard(service, idx + 3))}
+          {t.services.map((service, idx) => renderCard(service, idx))}
         </div>
 
         <Reveal className="mt-12 text-center">

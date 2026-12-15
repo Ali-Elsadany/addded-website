@@ -111,25 +111,39 @@ export const Footer: React.FC = () => {
                   {language === 'ar' ? SITE_CONFIG.address.ar : SITE_CONFIG.address.en}
                 </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="transition-colors hover:text-brand-charcoal"
-                  dir="ltr"
-                >
-                  {SITE_CONFIG.email}
-                </a>
+              <li className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
+                <div className="flex flex-col gap-1" dir="ltr">
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="transition-colors hover:text-brand-charcoal"
+                  >
+                    {SITE_CONFIG.email}
+                  </a>
+                  {SITE_CONFIG.inquiryCcEmails.map((ccEmail) => (
+                    <a
+                      key={ccEmail}
+                      href={`mailto:${ccEmail}`}
+                      className="transition-colors hover:text-brand-charcoal"
+                    >
+                      {ccEmail}
+                    </a>
+                  ))}
+                </div>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
-                <a
-                  href={SITE_CONFIG.phoneHref}
-                  className="transition-colors hover:text-brand-charcoal"
-                  dir="ltr"
-                >
-                  {SITE_CONFIG.phoneDisplay}
-                </a>
+              <li className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" aria-hidden="true" />
+                <div className="flex flex-col gap-1" dir="ltr">
+                  {SITE_CONFIG.phones.map((phone) => (
+                    <a
+                      key={phone.href}
+                      href={phone.href}
+                      className="transition-colors hover:text-brand-charcoal"
+                    >
+                      {phone.display}
+                    </a>
+                  ))}
+                </div>
               </li>
               <li className="pt-1">
                 <a

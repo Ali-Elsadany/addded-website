@@ -10,12 +10,17 @@ export const SITE_CONFIG = {
   websiteUrl: 'https://www.addded.net',
   foundedYear: 2019,
 
-  // Placeholder contact details (update later with live details)
-  email: 'info@addded.net',
-  phoneDisplay: '+20 100 000 0000',
-  phoneDisplayAr: '0000 000 100 20+',
-  phoneHref: 'tel:+201000000000',
-  whatsappNumber: '201000000000',
+  // Official ADDDED contact details
+  email: 'yasser.ossama@addded.net',
+  // Additional recipient email(s) CC'd on every website inquiry
+  inquiryCcEmails: ['abdelmoneim.effat@addded.net'] as string[],
+  phones: [
+    { display: '+20 128 890 3111', href: 'tel:+201288903111' },
+    { display: '+20 122 398 7710', href: 'tel:+201223987710' },
+  ],
+  phoneDisplay: '+20 128 890 3111',
+  phoneHref: 'tel:+201288903111',
+  whatsappNumber: '201288903111',
 
   // Verified Cairo office address
   address: {

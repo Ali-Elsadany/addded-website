@@ -5,7 +5,8 @@ export type ServiceId =
   | 'online-test-management'
   | 'hr-outsourcing'
   | 'hr-consultancy'
-  | 'other-hr-services';
+  | 'other-hr-services'
+  | 'food-and-beverage-supplies';
 
 export interface ServiceItem {
   id: ServiceId;
@@ -199,9 +200,12 @@ export interface TranslationDictionary {
       messageRequired: string;
     };
     submitBtn: string;
+    submittingBtn: string;
     sendViaWhatsappBtn: string;
+    sendViaEmailBtn: string;
     successTitle: string;
     successBody: string;
+    errorFallback: string;
     sendAnotherBtn: string;
   };
   footer: {

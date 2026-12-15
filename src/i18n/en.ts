@@ -13,9 +13,9 @@ export const en: TranslationDictionary = {
         'Founded in early 2019 in Egypt, ADDDED partners with organizations to deliver custom-made HR consultancy and outsourcing solutions guided by Passion, Accountability, Teamwork, Quality, and Customer Care.',
     },
     services: {
-      title: 'Our Services | ADDDED — RPO, HR Outsourcing & Consultancy',
+      title: 'Our Services | ADDDED — HR Solutions & Food & Beverage Supplies',
       description:
-        'Explore ADDDED HR solutions: Recruitment Process Outsourcing (RPO), Online Test Management, End-to-End HR Outsourcing, HR Consultancy, and Other HR Services.',
+        'Explore ADDDED services: Recruitment Process Outsourcing (RPO), Online Test Management, End-to-End HR Outsourcing, HR Consultancy, Other HR Services, and Food & Beverage Supplies.',
     },
     contact: {
       title: 'Contact Us | ADDDED — Cairo, Egypt',
@@ -85,9 +85,9 @@ export const en: TranslationDictionary = {
     brandBarTagline: 'WE ADD VALUE',
     servicesSection: {
       eyebrow: 'OUR SERVICES',
-      title: 'Comprehensive HR Consultancy & Outsourcing Solutions',
+      title: 'Comprehensive HR Solutions & Corporate Supplies',
       subtitle:
-        'A focused portfolio of tailored Human Capital services designed to help your organization attract talent, ensure compliance, and grow sustainably in Egypt.',
+        'A focused portfolio of tailored Human Capital services and corporate Food & Beverage supplies designed to support smooth daily operations and sustainable growth in Egypt.',
       learnMore: 'Learn More',
       viewAllCta: 'Explore All Services',
     },
@@ -324,6 +324,31 @@ export const en: TranslationDictionary = {
       whatsappInquiry:
         'Hello ADDDED team, I would like to inquire about your Other HR Services.',
     },
+    {
+      id: 'food-and-beverage-supplies',
+      number: '06',
+      title: 'Food & Beverage Supplies',
+      shortTitle: 'Food & Beverage Supplies',
+      summary:
+        'Reliable, tailored food and beverage supply solutions supporting corporate offices, operational sites, pantry setups, and workplace hospitality across Egypt.',
+      description:
+        'Keep your workplace energized and running smoothly with ADDDED’s dedicated Food & Beverage Supplies service. Designed around your organization’s headcount, operational schedule, and quality standards, we manage dependable procurement and replenishment of food, beverages, and pantry essentials under a streamlined single-contract framework.',
+      highlights: [
+        'Corporate food & beverage procurement',
+        'Office pantry & buffet supplies',
+        'Scheduled replenishment & delivery',
+        'Tailored single-contract supply plans',
+      ],
+      deliverablesTitle: 'Key Supply Capabilities',
+      deliverables: [
+        'Regular supply of beverages, refreshments, snacks, and food essentials for offices and work sites',
+        'Pantry and buffet provisioning tailored to daily team size, shifts, and corporate meetings',
+        'Consistent vendor coordination, quality checks, and on-time scheduled replenishment',
+        'Flexible commercial supply agreements integrated seamlessly alongside your HR and workplace support needs',
+      ],
+      whatsappInquiry:
+        'Hello ADDDED team, I would like to inquire about your Food & Beverage Supplies service.',
+    },
   ],
   coreValues: [
     {
@@ -385,9 +410,9 @@ export const en: TranslationDictionary = {
   },
   servicesPage: {
     heroEyebrow: 'OUR SERVICES',
-    heroTitle: 'Tailored HR Consultancy & Outsourcing for Egypt',
+    heroTitle: 'Tailored HR Consultancy, Outsourcing & Corporate Supplies',
     heroSubtitle:
-      'Explore ADDDED’s five specialized HR service pillars—crafted to streamline recruitment, assessment, full-cycle operations, and strategic workforce development.',
+      'Explore ADDDED’s six specialized service pillars—crafted to streamline recruitment, assessment, full-cycle HR operations, strategic advisory, and Food & Beverage supplies in Egypt.',
     quickNavLabel: 'Jump to service',
     inquireServiceCta: 'Inquire About This Service',
     whatsappServiceCta: 'WhatsApp Consultation',
@@ -452,10 +477,14 @@ export const en: TranslationDictionary = {
       messageRequired: 'Please provide a brief description of your inquiry.',
     },
     submitBtn: 'Submit Inquiry',
-    sendViaWhatsappBtn: 'Send Details via WhatsApp',
-    successTitle: 'Thank You — Inquiry Prepared',
+    submittingBtn: 'Sending Inquiry...',
+    sendViaWhatsappBtn: 'Also Send via WhatsApp',
+    sendViaEmailBtn: 'Open in Email App',
+    successTitle: 'Thank You — Your Inquiry Has Been Sent',
     successBody:
-      'Your inquiry details have been recorded. You can also forward your request directly via WhatsApp for an immediate response from our team.',
+      'Your message has been delivered to the ADDDED team. We will review your request and respond promptly. For an immediate conversation, you can also reach us on WhatsApp.',
+    errorFallback:
+      'We could not send your inquiry automatically right now. Please try again or send your details directly via Email or WhatsApp below.',
     sendAnotherBtn: 'Send Another Inquiry',
   },
   footer: {

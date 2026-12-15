@@ -8,6 +8,9 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     allowedHosts: ['.trycloudflare.com'],
+    proxy: {
+      '/api': 'http://localhost:4173',
+    },
   },
   preview: {
     port: 4173,

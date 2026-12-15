@@ -12,6 +12,8 @@ dist-ssr/
 
 # Logs
 *.log
+*.log.jsonl
+server/inquiries.log.jsonl
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

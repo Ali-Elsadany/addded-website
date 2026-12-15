@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
+  AlertCircle,
   CheckCircle2,
   Clock,
   ExternalLink,
+  Loader2,
   Mail,
   MapPin,
   Phone,
@@ -49,6 +51,9 @@ export const ContactPage: React.FC = () => {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [honeypot, setHoneypot] = useState('');
 
   useEffect(() => {
     const param = searchParams.get('service');
@@ -80,14 +85,62 @@ export const ContactPage: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
-    setSubmitted(true);
+
+    // Silent spam trap
+    if (honeypot.trim().length > 0) {
+      setSubmitted(true);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          company: form.company.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          service: selectedServiceLabel,
+          message: form.message.trim(),
+          language,
+          _honey: honeypot,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        code?: string;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !data?.ok) {
+        if (data?.code === 'MAIL_NOT_CONFIGURED' && data.error) {
+          setSubmitError(data.error);
+          return;
+        }
+        throw new Error(data?.error || `HTTP ${response.status}`);
+      }
+
+      setSubmitted(true);
+    } catch {
+      setSubmitError(contactPage.errorFallback);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const selectedServiceLabel =
@@ -97,6 +150,14 @@ export const ContactPage: React.FC = () => {
     language === 'ar'
       ? `مرحباً فريق ADDDED،\nالاسم: ${form.name}\nالشركة: ${form.company || '-'}\nالبريد الإلكتروني: ${form.email}\nالهاتف: ${form.phone || '-'}\nالخدمة المطلوبة: ${selectedServiceLabel}\nالتفاصيل: ${form.message}`
       : `Hello ADDDED team,\nName: ${form.name}\nCompany: ${form.company || '-'}\nEmail: ${form.email}\nPhone: ${form.phone || '-'}\nService: ${selectedServiceLabel}\nMessage: ${form.message}`;
+
+  const mailtoCc =
+    SITE_CONFIG.inquiryCcEmails.length > 0
+      ? `&cc=${encodeURIComponent(SITE_CONFIG.inquiryCcEmails.join(','))}`
+      : '';
+  const formattedMailtoHref = `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(
+    `ADDDED Website Inquiry — ${selectedServiceLabel || 'General'}`
+  )}${mailtoCc}&body=${encodeURIComponent(formattedWhatsappSummary)}`;
 
   const resetForm = () => {
     setForm({
@@ -108,6 +169,8 @@ export const ContactPage: React.FC = () => {
       message: '',
     });
     setErrors({});
+    setSubmitError(null);
+    setHoneypot('');
     setSubmitted(false);
   };
 
@@ -163,13 +226,23 @@ export const ContactPage: React.FC = () => {
                       <h3 className="text-xs font-bold tracking-wider uppercase text-zinc-500">
                         {contactPage.emailLabel}
                       </h3>
-                      <a
-                        href={`mailto:${SITE_CONFIG.email}`}
-                        dir="ltr"
-                        className="mt-1 inline-block text-sm font-semibold text-brand-charcoal hover:text-brand-red"
-                      >
-                        {SITE_CONFIG.email}
-                      </a>
+                      <div className="mt-1 flex flex-col gap-1" dir="ltr">
+                        <a
+                          href={`mailto:${SITE_CONFIG.email}`}
+                          className="inline-block text-sm font-semibold text-brand-charcoal hover:text-brand-red"
+                        >
+                          {SITE_CONFIG.email}
+                        </a>
+                        {SITE_CONFIG.inquiryCcEmails.map((ccEmail) => (
+                          <a
+                            key={ccEmail}
+                            href={`mailto:${ccEmail}`}
+                            className="inline-block text-sm font-semibold text-brand-charcoal hover:text-brand-red"
+                          >
+                            {ccEmail}
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </li>
 
@@ -181,13 +254,17 @@ export const ContactPage: React.FC = () => {
                       <h3 className="text-xs font-bold tracking-wider uppercase text-zinc-500">
                         {contactPage.phoneLabel}
                       </h3>
-                      <a
-                        href={SITE_CONFIG.phoneHref}
-                        dir="ltr"
-                        className="mt-1 inline-block text-sm font-semibold text-brand-charcoal hover:text-brand-red"
-                      >
-                        {SITE_CONFIG.phoneDisplay}
-                      </a>
+                      <div className="mt-1 flex flex-col gap-1" dir="ltr">
+                        {SITE_CONFIG.phones.map((phone) => (
+                          <a
+                            key={phone.href}
+                            href={phone.href}
+                            className="inline-block text-sm font-semibold text-brand-charcoal hover:text-brand-red"
+                          >
+                            {phone.display}
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   </li>
 
@@ -274,6 +351,10 @@ export const ContactPage: React.FC = () => {
                         <WhatsAppIcon className="h-4 w-4" />
                         <span>{contactPage.sendViaWhatsappBtn}</span>
                       </Button>
+                      <Button href={formattedMailtoHref} variant="primary" size="md">
+                        <Mail className="h-4 w-4" aria-hidden="true" />
+                        <span>{contactPage.sendViaEmailBtn}</span>
+                      </Button>
                       <Button variant="outlineDark" size="md" onClick={resetForm}>
                         {contactPage.sendAnotherBtn}
                       </Button>
@@ -281,6 +362,50 @@ export const ContactPage: React.FC = () => {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="mt-7 space-y-5">
+                    {/* Honeypot field for spam bots */}
+                    <input
+                      type="text"
+                      name="_honey"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
+
+                    {submitError && (
+                      <div
+                        role="alert"
+                        className="border border-brand-red-border bg-brand-red-light p-4 text-sm text-brand-charcoal"
+                      >
+                        <div className="flex items-start gap-2.5">
+                          <AlertCircle
+                            className="mt-0.5 h-5 w-5 shrink-0 text-brand-red"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <p className="font-medium">{submitError}</p>
+                            <div className="mt-3 flex flex-wrap gap-2.5">
+                              <Button href={formattedMailtoHref} variant="primary" size="sm">
+                                <Mail className="h-4 w-4" aria-hidden="true" />
+                                <span>{contactPage.sendViaEmailBtn}</span>
+                              </Button>
+                              <Button
+                                href={buildWhatsAppUrl(formattedWhatsappSummary)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                variant="whatsapp"
+                                size="sm"
+                              >
+                                <WhatsAppIcon className="h-4 w-4" />
+                                <span>{contactPage.sendViaWhatsappBtn}</span>
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       <div>
                         <label
@@ -427,9 +552,21 @@ export const ContactPage: React.FC = () => {
                     </div>
 
                     <div className="pt-2">
-                      <Button type="submit" variant="primary" size="lg" className="w-full sm:w-auto">
-                        <Send className="h-4 w-4" aria-hidden="true" />
-                        <span>{contactPage.submitBtn}</span>
+                      <Button
+                        type="submit"
+                        variant="primary"
+                        size="lg"
+                        disabled={isSubmitting}
+                        className="w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+                      >
+                        {isSubmitting ? (
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Send className="h-4 w-4" aria-hidden="true" />
+                        )}
+                        <span>
+                          {isSubmitting ? contactPage.submittingBtn : contactPage.submitBtn}
+                        </span>
                       </Button>
                     </div>
                   </form>

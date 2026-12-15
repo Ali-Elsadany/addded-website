@@ -171,7 +171,7 @@ export const HeroSection: React.FC = () => {
               <div className="mt-6">
                 <div className="flex items-center justify-between text-xs font-semibold tracking-wider uppercase text-zinc-400">
                   <span>{t.nav.services}</span>
-                  <span className="text-brand-red">01 — 05</span>
+                  <span className="text-brand-red">01 — 0{t.services.length}</span>
                 </div>
 
                 <ul className="mt-4 space-y-2.5">
@@ -196,7 +196,7 @@ export const HeroSection: React.FC = () => {
                         >
                           <span
                             className="block h-full bg-brand-red transition-all duration-300 group-hover:w-full"
-                            style={{ width: `${(index + 1) * 20}%` }}
+                            style={{ width: `${Math.round(((index + 1) / t.services.length) * 100)}%` }}
                           />
                         </span>
                       </Link>

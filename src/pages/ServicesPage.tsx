@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Layers,
   UserCheck,
+  UtensilsCrossed,
 } from 'lucide-react';
 import { PageHero } from '../components/common/PageHero';
 import { Container } from '../components/common/Container';
@@ -25,6 +26,7 @@ const SERVICE_ICONS: Record<ServiceId, React.ComponentType<{ className?: string 
   'hr-outsourcing': Building2,
   'hr-consultancy': Briefcase,
   'other-hr-services': Layers,
+  'food-and-beverage-supplies': UtensilsCrossed,
 };
 
 export const ServicesPage: React.FC = () => {
